@@ -61,6 +61,7 @@ export default function Home() {
 
   const sortedServices = [...visibleServices].sort((a, b) => {
     if (sortBy === "price-asc") return a.price - b.price;
+    if (sortBy === "price-desc") return b.price - a.price;
     if (sortBy === "featured") return Number(b.featured) - Number(a.featured);
     if (sortBy === "newest") return b.createdAt.localeCompare(a.createdAt);
     return 0;
@@ -131,6 +132,7 @@ export default function Home() {
               >
                 <option value="featured">Featured</option>
                 <option value="price-asc">Price (Low to High)</option>
+                <option value="price-desc">Price (High to Low)</option>
                 <option value="newest">Newest</option>
               </select>
             </div>
