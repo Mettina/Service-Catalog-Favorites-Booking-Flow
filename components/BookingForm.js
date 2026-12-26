@@ -1,12 +1,12 @@
 "use client";
 import { useState } from "react";
+import { Banknote, Smartphone, Landmark, CreditCard } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import {
   validateBooking,
   todayString,
   isPastSlot,
 } from "@/lib/validateBooking";
-
 const STEPS = ["Details", "Date & time", "Payment", "Done"];
 const STEP_FIELDS = [
   ["fullName", "phone", "email"],
@@ -14,8 +14,12 @@ const STEP_FIELDS = [
   ["paymentMethod"],
 ];
 const TIME_SLOTS = ["09:00", "10:30", "12:00", "14:00", "15:30", "17:00"];
-const PAYMENT_METHODS = ["Cash on arrival", "Telebirr", "Bank transfer", "Card"];
-
+const PAYMENT_METHODS = [
+  { name: "Cash on arrival", hint: "Pay at the salon", Icon: Banknote },
+  { name: "Telebirr", hint: "Mobile money", Icon: Smartphone },
+  { name: "Bank transfer", hint: "Pay from your bank", Icon: Landmark },
+  { name: "Card", hint: "Debit or credit card", Icon: CreditCard },
+];
 const emptyValues = {
   fullName: "",
   phone: "",
@@ -318,24 +322,30 @@ export default function BookingForm({ services, open, onClose }) {
               <h3 className="step-title">Payment</h3>
               <fieldset className="pay-group">
                 <legend>Payment method</legend>
-                {PAYMENT_METHODS.map((m) => (
+                {PAYMENT_METHODS.map(({ name, hint, Icon }) => (
                   <label
-                    key={m}
+                    key={name}
                     className={
-                      values.paymentMethod === m
+                      values.paymentMethod === name
                         ? "pay-option selected"
                         : "pay-option"
                     }
                   >
-                    <input
+                  <input
                       type="radio"
                       name="paymentMethod"
-                      value={m}
-                      checked={values.paymentMethod === m}
+                      value={name}
+                      checked={values.paymentMethod === name}
                       onChange={handleChange}
                       onBlur={handleBlur}
                     />
-                    <span>{m}</span>
+                    <span className="pay-icon">
+                      <Icon size={20} aria-hidden="true" />
+                    </span>
+                    <span className="pay-text">
+                      <strong>{name}</strong>
+                      <small>{hint}</small>
+                    </span>
                   </label>
                 ))}
               </fieldset>
