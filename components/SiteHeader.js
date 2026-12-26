@@ -1,3 +1,4 @@
+import { Heart, ShoppingBag } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 
 export default function SiteHeader({
@@ -21,8 +22,22 @@ export default function SiteHeader({
         </nav>
 
         <div className="nav-actions">
-          <button onClick={onOpenFavorites}>Favorites ({favoritesCount})</button>
-          <button onClick={onOpenCart}>Booking cart ({cartCount})</button>
+          <button
+            onClick={onOpenFavorites}
+            aria-label={`Favorites, ${favoritesCount} saved`}
+          >
+            <Heart size={18} aria-hidden="true" />
+            <span className="nav-label">Favorites</span>
+            <span className="nav-count">{favoritesCount}</span>
+          </button>
+          <button
+            onClick={onOpenCart}
+            aria-label={`Booking cart, ${cartCount} services`}
+          >
+            <ShoppingBag size={18} aria-hidden="true" />
+            <span className="nav-label">Booking cart</span>
+            <span className="nav-count">{cartCount}</span>
+          </button>
         </div>
       </div>
     </header>

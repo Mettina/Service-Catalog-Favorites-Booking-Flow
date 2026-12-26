@@ -1068,3 +1068,54 @@ html {
   color: var(--muted);
   font-size: 0.8rem;
 }
+
+.nav-actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.nav-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--gold);
+  color: #fff;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.nav-actions button:last-child .nav-count {
+  background: #fff;
+  color: var(--gold);
+}
+
+.search-field {
+  position: relative;
+  flex: 2 1 220px;
+  min-width: 0;
+}
+
+.search-field svg {
+  position: absolute;
+  top: 50%;
+  left: 12px;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.search-field input {
+  width: 100%;
+  padding-left: 38px;
+}
+
+@media (max-width: 640px) {
+  .nav-label {
+    display: none;
+  }
+}

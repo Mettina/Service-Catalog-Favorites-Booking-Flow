@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import { Search } from "lucide-react";
 import useServices from "@/hooks/useServices";
 import ServiceCard from "@/components/ServiceCard";
 import CategoryTabs from "@/components/CategoryTabs";
@@ -106,12 +107,16 @@ export default function Home() {
 
           <div className="catalog-main">
             <div className="filters">
-              <input
-                type="text"
-                placeholder="Search services"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
+              <div className="search-field">
+                <Search size={18} aria-hidden="true" />
+                <input
+                  type="text"
+                  placeholder="Search services"
+                  aria-label="Search services"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
               <input
                 type="number"
                 min="0"
