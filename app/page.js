@@ -6,6 +6,8 @@ import CategoryTabs from "@/components/CategoryTabs";
 import CartDrawer from "@/components/CartDrawer";
 import FavoritesDrawer from "@/components/FavoritesDrawer";
 import BookingForm from "@/components/BookingForm";
+import SiteHeader from "@/components/SiteHeader";
+import SiteFooter from "@/components/SiteFooter";
 import { useShop } from "@/context/ShopContext";
 
 export default function Home() {
@@ -29,7 +31,6 @@ export default function Home() {
       </div>
     );
   }
-
   if (error) {
     return (
       <div className="status">
@@ -40,6 +41,11 @@ export default function Home() {
   }
 
   const query = search.trim().toLowerCase();
+
+  const counts = services.reduce((acc, s) => {
+    acc[s.categoryId] = (acc[s.categoryId] || 0) + 1;
+    return acc;
+  }, {});
 
   const visibleServices = services.filter((s) => {
     const matchesCategory =
@@ -68,72 +74,103 @@ export default function Home() {
   }
 
   return (
-    <main className="container">
-      <h1>Service Catalog</h1>
-
-      <div className="topbar">
-        <button onClick={() => setFavoritesOpen(true)}>
-          Favorites ({state.favorites.length})
-        </button>
-        <button onClick={() => setCartOpen(true)}>
-          Booking cart ({state.cart.length})
-        </button>
-      </div>
-
-      <div className="filters">
-        <input
-          type="text"
-          placeholder="Search services"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-                <input
-          type="number"
-          min="0"
-          placeholder="Min price"
-          value={minPrice}
-          onChange={(e) => setMinPrice(e.target.value.replace("-", ""))}
-        />
-        <input
-          type="number"
-          min="0"
-          placeholder="Max price"
-          value={maxPrice}
-          onChange={(e) => setMaxPrice(e.target.value.replace("-", ""))}
-        />
-        <select value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
-          <option value="featured">Featured</option>
-          <option value="price-asc">Price (Low to High)</option>
-          <option value="newest">Newest</option>
-        </select>
-      </div>
-
-      <CategoryTabs
-        categories={categories}
-        selected={selectedCategory}
-        onSelect={setSelectedCategory}
+    <div id="top">
+      <SiteHeader
+        favoritesCount={state.favorites.length}
+        cartCount={state.cart.length}
+        onOpenFavorites={() => setFavoritesOpen(true)}
+        onOpenCart={() => setCartOpen(true)}
       />
-      <p className="count">{visibleServices.length} services</p>
 
-      {sortedServices.length === 0 ? (
-        <div className="empty">
-          <p>No services match your filters.</p>
-          <button onClick={clearFilters}>Clear filters</button>
-        </div>
-      ) : (
-        <div className="grid">
-          {sortedServices.map((s) => {
-            const category = categories.find((c) => c.id === s.categoryId);
-            return (
-              <ServiceCard
-                key={s.id}
-                service={s}
-                categoryName={category?.name}
+      <main className="container">
+        <section className="hero">
+          <p className="eyebrow">Beauty &amp; Wellness</p>
+          <h1>Self-care, booked in minutes</h1>
+          <p className="subtitle">
+            Browse treatments, save your favorites, and send a booking request.
+          </p>
+        </section>
+
+        <section id="catalog" className="catalog-layout">
+          <aside className="sidebar">
+            <h2>Categories</h2>
+            <CategoryTabs
+              categories={categories}
+              selected={selectedCategory}
+              onSelect={setSelectedCategory}
+              counts={counts}
+              total={services.length}
+            />
+          </aside>
+
+          <div className="catalog-main">
+            <div className="filters">
+              <input
+                type="text"
+                placeholder="Search services"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
               />
-            );
-          })}
-        </div>
-      )}
+              <input
+                type="number"
+                min="0"
+                placeholder="Min price"
+                value={minPrice}
+                onChange={(e) => setMinPrice(e.target.value.replace("-", ""))}
+              />
+              <input
+                type="number"
+                min="0"
+                placeholder="Max price"
+                value={maxPrice}
+                onChange={(e) => setMaxPrice(e.target.value.replace("-", ""))}
+              />
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+              >
+                <option value="featured">Featured</option>
+                <option value="price-asc">Price (Low to High)</option>
+                <option value="newest">Newest</option>
+              </select>
+            </div>
+
+            {minPrice !== "" &&
+              maxPrice !== "" &&
+              Number(minPrice) > Number(maxPrice) && (
+                <p className="field-error">
+                  Min price is higher than max price.
+                </p>
+              )}
+
+            <p className="count">{visibleServices.length} services</p>
+
+            {sortedServices.length === 0 ? (
+              <div className="empty">
+                <p>No services match your filters.</p>
+                <button onClick={clearFilters}>Clear filters</button>
+              </div>
+            ) : (
+              <div className="grid">
+                {sortedServices.map((s) => {
+                  const category = categories.find(
+                    (c) => c.id === s.categoryId
+                  );
+                  return (
+                    <ServiceCard
+                      key={s.id}
+                      service={s}
+                      categoryName={category?.name}
+                    />
+                  );
+                })}
+              </div>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <SiteFooter />
 
       <CartDrawer
         services={services}
@@ -154,6 +191,6 @@ export default function Home() {
         open={bookingOpen}
         onClose={() => setBookingOpen(false)}
       />
-    </main>
+    </div>
   );
 }
