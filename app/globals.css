@@ -846,3 +846,35 @@ html {
     font-size: 1.8rem;
   }
 }
+.catalog-main,
+.sidebar {
+  min-width: 0;
+}
+
+.sidebar .tab {
+  gap: 8px;
+}
+
+.grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+}
+
+.card-actions {
+  flex-wrap: wrap;
+}
+
+.card-actions button {
+  flex: 1 1 110px;
+}
+
+@media (max-width: 900px) {
+  .catalog-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
