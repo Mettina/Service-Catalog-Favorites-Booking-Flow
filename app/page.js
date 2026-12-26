@@ -188,10 +188,14 @@ export default function Home() {
           setBookingOpen(true);
         }}
       />
-      <FavoritesDrawer
+            <FavoritesDrawer
         services={services}
         open={favoritesOpen}
         onClose={() => setFavoritesOpen(false)}
+        onBook={() => {
+          setFavoritesOpen(false);
+          setBookingOpen(true);
+        }}
       />
       <BookingForm
         services={services}

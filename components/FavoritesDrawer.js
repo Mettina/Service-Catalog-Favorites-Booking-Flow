@@ -1,12 +1,24 @@
 "use client";
 import { useShop } from "@/context/ShopContext";
 
-export default function FavoritesDrawer({ services, open, onClose }) {
+export default function FavoritesDrawer({ services, open, onClose, onBook }) {
   const { state, dispatch } = useShop();
 
   const saved = state.favorites
     .map((id) => services.find((s) => s.id === id))
     .filter(Boolean);
+
+  const cartLines = state.cart
+    .map((item) => {
+      const service = services.find((s) => s.id === item.id);
+      return service ? { service, quantity: item.quantity } : null;
+    })
+    .filter(Boolean);
+  const cartCount = cartLines.reduce((sum, l) => sum + l.quantity, 0);
+  const cartTotal = cartLines.reduce(
+    (sum, l) => sum + l.service.price * l.quantity,
+    0
+  );
 
   if (!open) return null;
 
@@ -29,7 +41,7 @@ export default function FavoritesDrawer({ services, open, onClose }) {
                   {service.price} {service.currency} · {service.duration}{" "}
                   {service.durationUnit}
                 </p>
-                                <div className="drawer-actions">
+                <div className="drawer-actions">
                   <button
                     onClick={() =>
                       dispatch({ type: "MOVE_TO_CART", id: service.id })
@@ -48,6 +60,18 @@ export default function FavoritesDrawer({ services, open, onClose }) {
               </li>
             ))}
           </ul>
+        )}
+
+        {cartLines.length > 0 && (
+          <div className="drawer-footer">
+            <p>
+              Booking cart: {cartCount} {cartCount === 1 ? "service" : "services"} ·{" "}
+              <strong>{cartTotal} ETB</strong>
+            </p>
+            <button className="btn-primary" onClick={onBook}>
+              CONTINUE TO BOOKING
+            </button>
+          </div>
         )}
       </aside>
     </div>
