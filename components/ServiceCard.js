@@ -1,5 +1,7 @@
 "use client";
+import Link from "next/link";
 import { useShop } from "@/context/ShopContext";
+import ServiceImage from "@/components/ServiceImage";
 
 export default function ServiceCard({ service, categoryName }) {
   const { state, dispatch } = useShop();
@@ -7,13 +9,20 @@ export default function ServiceCard({ service, categoryName }) {
 
   return (
     <div className="card">
-      <div className="card-image" aria-hidden="true">
-        <span>{service.name.charAt(0)}</span>
+      <Link
+        href={`/services/${service.id}`}
+        className="card-image"
+        aria-hidden="true"
+        tabIndex={-1}
+      >
+        <ServiceImage service={service} />
         {service.isNew && <em className="badge">New</em>}
-      </div>
+      </Link>
       <div className="card-body">
         <span className="card-category">{categoryName}</span>
-        <h3>{service.name}</h3>
+        <h3>
+          <Link href={`/services/${service.id}`}>{service.name}</Link>
+        </h3>
         <p className="card-desc">{service.description}</p>
         <p className="card-meta">
           {service.duration} {service.durationUnit}

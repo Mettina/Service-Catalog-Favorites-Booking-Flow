@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Heart, ShoppingBag } from "lucide-react";
 import { BRAND } from "@/lib/brand";
 
@@ -10,15 +11,15 @@ export default function SiteHeader({
   return (
     <header className="navbar">
       <div className="navbar-inner">
-        <a className="brand" href="#top">
+        <Link className="brand" href="/">
           <span className="brand-mark" aria-hidden="true">
             {BRAND.charAt(0)}
           </span>
           <span className="brand-name">{BRAND}</span>
-        </a>
+        </Link>
 
         <nav className="nav-links">
-          <a href="#catalog">Services</a>
+          <Link href="/#catalog">Services</Link>
         </nav>
 
         <div className="nav-actions">
