@@ -7,6 +7,7 @@ import {
   todayString,
   isPastSlot,
 } from "@/lib/validateBooking";
+import { createBookingReference } from "@/lib/bookingReference";
 const STEPS = ["Details", "Date & time", "Payment", "Done"];
 const STEP_FIELDS = [
   ["fullName", "phone", "email"],
@@ -120,7 +121,7 @@ export default function BookingForm({ services, open, onClose }) {
       setStep(firstBad === -1 ? 0 : firstBad);
       return;
     }
-    const reference = "BK-" + Date.now().toString().slice(-6);
+    const reference = createBookingReference();
     setConfirmation({ reference, values, lines, total });
     dispatch({ type: "CLEAR_CART" });
   }

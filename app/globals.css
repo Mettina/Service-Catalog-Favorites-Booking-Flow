@@ -1112,16 +1112,6 @@ html {
   .card-image {
     height: clamp(240px, 80vw, 340px);
   }
-
-  .card-image img,
-  .detail-image img {
-    object-fit: contain;
-    background-color: var(--soft);
-  }
-
-  .detail-image {
-    height: clamp(280px, 85vw, 380px);
-  }
 }
 
 .stepper {
@@ -1524,5 +1514,17 @@ a.card-image {
 
   .detail-info h1 {
     font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .card-image img,
+  .detail-image img {
+    object-fit: contain;
+    background-color: var(--soft);
+  }
+
+  .detail-image {
+    height: clamp(280px, 85vw, 380px);
   }
 }

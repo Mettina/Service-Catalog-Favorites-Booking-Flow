@@ -4,7 +4,6 @@ import {
   useContext,
   useEffect,
   useReducer,
-  useState,
 } from "react";
 
 const STORAGE_KEY = "service-catalog-shop";
@@ -12,12 +11,17 @@ const STORAGE_KEY = "service-catalog-shop";
 const initialState = {
   favorites: [],
   cart: [],
+  loaded: false,
 };
 
 function shopReducer(state, action) {
   switch (action.type) {
     case "LOAD_SAVED": {
-      return { favorites: action.favorites, cart: action.cart };
+      return {
+        favorites: action.favorites,
+        cart: action.cart,
+        loaded: true,
+      };
     }
     case "TOGGLE_FAVORITE": {
       const isFav = state.favorites.includes(action.id);
@@ -87,17 +91,18 @@ const ShopContext = createContext(null);
 
 export function ShopProvider({ children }) {
   const [state, dispatch] = useReducer(shopReducer, initialState);
-  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    let favorites = [];
+    let cart = [];
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw);
-        const favorites = Array.isArray(saved.favorites)
+        favorites = Array.isArray(saved.favorites)
           ? saved.favorites.filter((id) => Number.isInteger(id))
           : [];
-        const cart = Array.isArray(saved.cart)
+        cart = Array.isArray(saved.cart)
           ? saved.cart.filter(
               (item) =>
                 Number.isInteger(item?.id) &&
@@ -105,25 +110,27 @@ export function ShopProvider({ children }) {
                 item.quantity > 0
             )
           : [];
-        dispatch({ type: "LOAD_SAVED", favorites, cart });
       }
     } catch (err) {
       console.error("Could not read saved data", err);
     }
-    setLoaded(true);
+    dispatch({ type: "LOAD_SAVED", favorites, cart });
   }, []);
 
   useEffect(() => {
-    if (!loaded) return;
+    if (!state.loaded) return;
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const { favorites, cart } = state;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({ favorites, cart }));
     } catch (err) {
       console.error("Could not save data", err);
     }
-  }, [state, loaded]);
+  }, [state]);
 
   return (
-    <ShopContext.Provider value={{ state, dispatch }}>
+    <ShopContext.Provider
+      value={{ state: { favorites: state.favorites, cart: state.cart }, dispatch }}
+    >
       {children}
     </ShopContext.Provider>
   );

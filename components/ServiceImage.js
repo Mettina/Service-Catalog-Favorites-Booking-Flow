@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import {
   Sparkles,
@@ -36,11 +37,13 @@ export default function ServiceImage({ service, size = 44 }) {
     <>
       <Icon size={size} aria-hidden="true" />
       {src && (
-        <img
+        <Image
           src={src}
           alt={service.name}
+          fill
+          sizes="(max-width: 600px) 100vw, (max-width: 900px) 50vw, 33vw"
           loading="lazy"
-          onError={() => setStage(stage + 1)}
+          onError={() => setStage((current) => current + 1)}
         />
       )}
     </>
