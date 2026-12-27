@@ -1,12 +1,14 @@
 "use client";
-import { useState } from "react";
-import { Search } from "lucide-react";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { ArrowRight, Play, Search, Sparkles, X } from "lucide-react";
 import { useCatalog } from "@/context/ServicesContext";
 import ServiceCard from "@/components/ServiceCard";
 import CategoryTabs from "@/components/CategoryTabs";
 
 export default function Home() {
   const { services, categories } = useCatalog();
+  const tourDialogRef = useRef(null);
 
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [search, setSearch] = useState("");
@@ -51,12 +53,79 @@ export default function Home() {
   return (
     <main className="container">
       <section className="hero">
-        <p className="eyebrow">Beauty &amp; Wellness</p>
-        <h1>Self-care, booked in minutes</h1>
-        <p className="subtitle">
-          Browse treatments, save your favorites, and send a booking request.
-        </p>
+        <div className="hero-copy">
+          <p className="eyebrow">
+            <Sparkles size={16} aria-hidden="true" />
+            Beauty &amp; Wellness
+          </p>
+          <h1>
+            Self-care, booked in <em>minutes</em>
+          </h1>
+          <p className="subtitle">
+            Browse treatments, save your favorites, and send a booking request.
+          </p>
+          <div className="hero-actions">
+            <a className="hero-cta" href="#catalog">
+              Explore Services
+              <ArrowRight size={17} aria-hidden="true" />
+            </a>
+            <button
+              className="hero-tour"
+              type="button"
+              onClick={() => tourDialogRef.current?.showModal()}
+            >
+              <span className="hero-tour-icon">
+                <Play size={12} fill="currentColor" aria-hidden="true" />
+              </span>
+              Watch Tour
+            </button>
+          </div>
+        </div>
+        <div className="hero-visual">
+          <Image
+            src="/images/hero-cosmetics.jpg"
+            alt="Woman holding a skincare serum after a treatment"
+            fill
+            sizes="(max-width: 800px) 100vw, 45vw"
+            preload
+            fetchPriority="high"
+            className="hero-photo"
+          />
+        </div>
       </section>
+      <dialog className="tour-dialog" aria-labelledby="tour-title" ref={tourDialogRef}>
+        <button
+          className="tour-dialog-close-icon"
+          type="button"
+          aria-label="Close tour"
+          onClick={() => tourDialogRef.current?.close()}
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
+        <p className="eyebrow">A quick tour</p>
+        <h2 id="tour-title">Your booking, in three simple steps</h2>
+        <ol>
+          <li>
+            <strong>Find a service</strong>
+            <span>Browse categories or filter by name and price.</span>
+          </li>
+          <li>
+            <strong>Save or add it</strong>
+            <span>Keep favorites or add treatments to your booking cart.</span>
+          </li>
+          <li>
+            <strong>Send your request</strong>
+            <span>Review your choices and submit a booking request.</span>
+          </li>
+        </ol>
+        <button
+          className="tour-dialog-close"
+          type="button"
+          onClick={() => tourDialogRef.current?.close()}
+        >
+          Got it
+        </button>
+      </dialog>
 
       <section id="catalog" className="catalog-layout">
         <aside className="sidebar">
