@@ -21,8 +21,13 @@ const ICONS = {
 export default function ServiceImage({ service, size = 44 }) {
   const [stage, setStage] = useState(0);
   const Icon = ICONS[service.categoryId] || Sparkles;
+  const imageName = service.name
+    .toLowerCase()
+    .replace(/['’]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
   const sources = [
-    `/images/services/${service.id}.jpg`,
+    `/images/services/${imageName}.jpg`,
     `/images/categories/${service.categoryId}.jpg`,
   ];
   const src = sources[stage];
